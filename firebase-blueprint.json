@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores institutional user profile details including university email, employee/student ID, institute name, state, and role.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Full name of the faculty member, administrator, or student."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150,
+          "description": "Official college or university email address."
+        },
+        "employeeOrStudentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "description": "Official Employee ID or Student Roll/Registration Number."
+        },
+        "instituteName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "description": "Full name of the college or university."
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "State where the institute is situated."
+        },
+        "aisheCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "description": "AISHE registration code of the institute."
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Academic department or administrative wing."
+        },
+        "designation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Institutional designation or role."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "employeeOrStudentId",
+        "instituteName",
+        "state",
+        "aisheCode",
+        "department",
+        "designation",
+        "updatedAt"
+      ]
+    },
+    "DiscrepancySubmission": {
+      "title": "DiscrepancySubmission",
+      "description": "Stores user-submitted evidence remediations and justifications for NAAC/NBA discrepancies.",
+      "type": "object",
+      "properties": {
+        "discrepancyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "criteriaCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "uploadedFileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "justificationNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "pending_review", "resolved"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "discrepancyId",
+        "userId",
+        "criteriaCode",
+        "uploadedFileName",
+        "justificationNote",
+        "status",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Stores multi-turn Gemini compliance chat messages per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "modelUsed": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "role", "text", "modelUsed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private institutional profile document for each authenticated user."
+    },
+    "/users/{userId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/DiscrepancySubmission" },
+      "description": "User-specific evidence remediation records."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Multi-turn conversation history for the Gemini compliance assistant."
+    }
+  }
+}

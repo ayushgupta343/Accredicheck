@@ -1,0 +1,6 @@
+{
+  "name": "AccrediCheck Enterprise",
+  "description": "Higher education institutional accreditation, NAAC & NBA compliance engine, quality audits, and evidence verification platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
